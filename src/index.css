@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,80 +6,44 @@
 
 @layer base {
   :root {
-    /* Medical Clinic Color Palette - Calming Teal & Sage */
-    --background: 40 33% 99%;
-    --foreground: 200 25% 15%;
+    --primary-red: #e63946;
+    --primary-dark: #111111;
+    --secondary-dark: #1b1b1b;
+    --gold-accent: #d4af37;
+    
+    --background: 0 0% 7%; /* #111111 */
+    --foreground: 0 0% 100%; /* #ffffff */
 
-    --card: 0 0% 100%;
-    --card-foreground: 200 25% 15%;
+    --card: 0 0% 11%; /* #1b1b1b */
+    --card-foreground: 0 0% 100%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 200 25% 15%;
+    --popover: 0 0% 11%;
+    --popover-foreground: 0 0% 100%;
 
-    /* Primary: Calming Teal */
-    --primary: 175 42% 35%;
+    --primary: 356 75% 56%; /* #e63946 */
     --primary-foreground: 0 0% 100%;
 
-    /* Secondary: Warm Sage */
-    --secondary: 145 20% 92%;
-    --secondary-foreground: 175 42% 30%;
+    --secondary: 43 74% 49%; /* #d4af37 (Gold) */
+    --secondary-foreground: 0 0% 11%;
 
-    /* Muted: Soft warm gray */
-    --muted: 40 20% 96%;
-    --muted-foreground: 200 15% 45%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 74%; /* #bdbdbd */
 
-    /* Accent: Warm coral for CTAs */
-    --accent: 15 85% 60%;
+    --accent: 356 75% 56%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 200 15% 88%;
-    --input: 200 15% 88%;
-    --ring: 175 42% 35%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 356 75% 56%;
 
-    --radius: 0.75rem;
-
-    /* Custom tokens */
-    --hero-gradient: linear-gradient(135deg, hsl(175, 42%, 35%) 0%, hsl(175, 35%, 45%) 100%);
-    --section-alt: 145 25% 97%;
-    --text-muted-light: 200 10% 60%;
-    --shadow-soft: 0 4px 20px -4px hsl(200 25% 15% / 0.08);
-    --shadow-card: 0 2px 12px -2px hsl(200 25% 15% / 0.06);
-    --shadow-elevated: 0 12px 40px -8px hsl(200 25% 15% / 0.12);
-  }
-
-  .dark {
-    --background: 200 25% 8%;
-    --foreground: 40 20% 96%;
-
-    --card: 200 20% 12%;
-    --card-foreground: 40 20% 96%;
-
-    --popover: 200 20% 12%;
-    --popover-foreground: 40 20% 96%;
-
-    --primary: 175 50% 45%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 175 20% 18%;
-    --secondary-foreground: 175 50% 80%;
-
-    --muted: 200 15% 18%;
-    --muted-foreground: 200 10% 60%;
-
-    --accent: 15 80% 55%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 62.8% 50%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 200 15% 22%;
-    --input: 200 15% 22%;
-    --ring: 175 50% 45%;
-
-    --section-alt: 200 20% 10%;
+    --radius: 0.5rem;
+    
+    --card-bg-transparent: rgba(255,255,255,0.03);
+    --border-color: rgba(255,255,255,0.08);
+    --shadow-soft: 0 10px 30px rgba(0,0,0,0.25);
   }
 }
 
@@ -93,11 +57,11 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary selection:text-white;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display;
+    @apply font-display tracking-tight;
   }
 }
 
@@ -105,37 +69,8 @@
   .text-balance {
     text-wrap: balance;
   }
-
-  .animate-fade-up {
-    animation: fadeUp 0.6s ease-out forwards;
+  
+  .glass-card {
+    @apply bg-[var(--card-bg-transparent)] backdrop-blur-md border border-[var(--border-color)] shadow-[var(--shadow-soft)];
   }
-
-  .animate-fade-in {
-    animation: fadeIn 0.5s ease-out forwards;
-  }
-
-  @keyframes fadeUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  .stagger-1 { animation-delay: 0.1s; }
-  .stagger-2 { animation-delay: 0.2s; }
-  .stagger-3 { animation-delay: 0.3s; }
-  .stagger-4 { animation-delay: 0.4s; }
 }

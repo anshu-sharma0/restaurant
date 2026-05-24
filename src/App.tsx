@@ -7,9 +7,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import Index from "./pages/Index";
 import About from "./pages/About";
-import Services from "./pages/Services";
-import Appointment from "./pages/Appointment";
-import Contact from "./pages/Contact";
+import Menu from "./pages/Menu";
+import Reservation from "./pages/Reservation";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -20,15 +19,14 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <div className="flex min-h-screen flex-col">
+        <div className="flex min-h-screen flex-col bg-background text-foreground">
           <Navbar />
           <div className="flex-1">
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/about" element={<About />} />
-              <Route path="/services" element={<Services />} />
-              <Route path="/appointment" element={<Appointment />} />
-              <Route path="/contact" element={<Contact />} />
+              <Route path="/menu" element={<Menu />} />
+              <Route path="/reservation" element={<Reservation />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </div>
